@@ -1,0 +1,28 @@
+#Docker Commands
+
+//Makes the container
+docker build . -t "name it"
+
+//Starts the container
+docker run -it "the name"
+
+//Runs the container after it has been made
+docker exec -it YOUR_DOCKER_CONTAINER_HEX_ID bash
+
+
+#Git Commands
+
+//Check repository status
+git status
+
+//Add files to the staging area
+git add "file"
+
+//Commit changes
+git commit -m "Commit message"
+
+//Push changes to a remote repository
+git push origin "branch_name"
+
+//Pull the latest changes from the remote repository
+git pull origin "branch_name"
