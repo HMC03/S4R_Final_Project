@@ -7,16 +7,24 @@ ENV ROS_DISTRO=humble
 
 # Update and install necessary ROS 2 packages
 RUN apt update && apt install -y \
-    ros-humble-navigation2 \
-    ros-humble-slam-toolbox \
-    ros-humble-teleop-twist-keyboard \
-    ros-humble-gazebo-ros-pkgs \
-    ros-humble-gazebo-ros2-control \
-    ros-humble-ros2-control \
-    ros-humble-joint-state-publisher-gui \
-    python3-colcon-common-extensions \
+    ros-humble-xacro \  
+    ros-humble-navigation2 \  
+    ros-humble-slam-toolbox \  
+    ros-humble-teleop-twist-keyboard \  
+    ros-humble-gazebo-ros-pkgs \  
+    ros-humble-gazebo-ros2-control \  
+    ros-humble-ros2-control \  
+    ros-humble-joint-state-publisher-gui \  
+    ros-humble-robot-localization \  
+    ros-humble-rviz2 \  
+    ros-humble-tf2-tools \  
+    ros-humble-diff-drive-controller \  
+    ros-humble-joint-state-publisher \  
+    ros-humble-robot-state-publisher \  
+    ros-humble-ros2launch \  
+    ros-humble-rqt \  
+    python3-colcon-common-extensions \  
     && rm -rf /var/lib/apt/lists/*
-
 # Create a ROS 2 workspace and clone Linorobot2
 WORKDIR /ros2_ws/src
 RUN git clone https://github.com/linorobot/linorobot2.git
