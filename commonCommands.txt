@@ -5,6 +5,8 @@ docker run -it "the name" //Starts the container
 
 docker exec -it YOUR_DOCKER_CONTAINER_HEX_ID bash //Runs the container after it has been made
 
+docker exec -it <container_id> bash // connect to existing docker
+
 #Git Commands
 git status //Check repository status
 
@@ -20,7 +22,7 @@ git pull origin main --rebase //Pull the latest changes from the remote reposito
 #Operating Gazebo From the Container
 1) Outside of docker, on host machine run : xhost +local:docker
 
-2) When running the container : docker run --rm -it \
+2) When running the container : docker run -it \
     --net=host \
     --env="DISPLAY" \
     --env="QT_X11_NO_MITSHM=1" \
@@ -31,4 +33,7 @@ git pull origin main --rebase //Pull the latest changes from the remote reposito
  source ~/.bashrc
 
 4) ros2 launch linorobot2_gazebo gazebo.launch.py
+
+5) To manually move, open new terminal and attach it to your existing docker container: ros2 run teleop_twist_keyboard teleop_twist_keyboard
+  -> Now, you can use i (forward), , (reverse), j (rotate left), l (rotate right) to move the robot.
 
