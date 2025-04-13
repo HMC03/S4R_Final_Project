@@ -1,0 +1,22 @@
+0) Run Gazebo
+	ros2 launch linorobot2_gazebo gazebo.launch.py
+
+1) install missing package if asked:
+	apt update
+	apt install ros-humble-nav2-bringup
+
+2)Enable Slam Mapping
+	ros2 launch linorobot2_navigation slam.launch.py
+
+3)clone linorobot2_viz to src directory if not there already
+	cd /ros2_ws/src
+	git clone https://github.com/linorobot/linorobot2_viz.git
+	cd /ros2_ws
+	colcon build --symlink-install
+	source install/setup.bash
+
+4)Visualize and save the map
+	ros2 launch linorobot2_viz robot_model.launch.py
+	ros2 run nav2_map_server map_saver_cli -f ~/map
+	
+	
