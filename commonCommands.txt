@@ -42,4 +42,6 @@ git pull origin main --rebase //Pull the latest changes from the remote reposito
 #Visualize the URDF with rviz
 1) ros2 launch linorobot2_description description.launch.py rviz:=true
 
+#Enable SLAM Mapping: ros2 launch linorobot2_navigation slam.launch.py
 
+#Enable Navigation: ros2 launch linorobot2_navigation navigation.launch.py
