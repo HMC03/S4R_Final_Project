@@ -20,6 +20,9 @@ git push origin "branch_name" //Push changes to a remote repository
 
 git pull origin main --rebase //Pull the latest changes from the remote repository
 
+#"Compliling" after file changes
+    colcon build <- In workspace
+    source install/setup.bash
 
 #Operating Gazebo From the Container
 1) Outside of docker, on host machine run : xhost +local:docker
