@@ -7,6 +7,7 @@ ENV ROS_DISTRO=humble
 
 # Update and install necessary ROS 2 packages
 RUN apt update && apt install -y \
+    nano \
     ros-humble-xacro \  
     ros-humble-navigation2 \  
     ros-humble-slam-toolbox \  
