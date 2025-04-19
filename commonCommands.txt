@@ -39,6 +39,12 @@ git pull origin main --rebase //Pull the latest changes from the remote reposito
 
 4) ros2 launch linorobot2_gazebo gazebo.launch.py
 
+***Gazebo New Info***
+
+Place our world file at: /ros2_ws/src/linorobot2/linorobot2_gazebo/worlds
+
+-> after that you can launch gazebo with the command: ros2 launch linorobot2_gazebo gazebo.launch.py world:='/ros2_ws/src/linorobot2/linorobot2_gazebo/worlds/Alex_Hayden.world'
+
 5) To manually move, open new terminal and attach it to your existing docker container: ros2 run teleop_twist_keyboard teleop_twist_keyboard
   -> Now, you can use i (forward), , (reverse), j (rotate left), l (rotate right) to move the robot.
 
