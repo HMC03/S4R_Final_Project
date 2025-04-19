@@ -9,6 +9,14 @@ docker exec -it <container_id> bash // connect to existing docker
 
 docker ps // run on host, returns hex-id, and other container info
 
+# Examples of copying file in and out of the docker:
+
+Copy out: After docker ps to get your docker ID //: docker cp ros2_project_container:/ros2_ws/src/my_robot_package/worlds/custom_world.world ~/Downloads/
+
+To copy outside file into docker: docker cp ~/Downloads/my_custom.world <container_id_or_name>:/ros2_ws/src/linorobot2_gazebo/worlds/
+*our case: docker cp ~/Downloads/WS_591_Project/ECE_591_Final_Project_AH_HC/Alex_Hayden.world c9432e8710ed:/ros2_ws/src/linorobot2/linorobot2_gazebo/worlds/
+
+
 #Git Commands
 git status //Check repository status
 
