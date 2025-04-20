@@ -1,0 +1,8 @@
+#Build the docker image
+1) docker build -f <DockerfileName> -t <yourDockerImageName> .
+
+#Create & run docker container from image
+2) docker run -it --rm -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix <yourDockerImageName:Tag>
+
+#open container in different window
+3) docker exec -it <dockerhex> bash
