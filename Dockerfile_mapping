@@ -44,10 +44,10 @@ RUN /bin/bash -c "source /opt/ros/humble/setup.bash && colcon build"
 RUN echo "Linorobot2 Simple Instructions" > /ros2_ws/README.txt && \
     echo "=============================" >> /ros2_ws/README.txt && \
     echo "1. Start Gazebo with 4WD base:" >> /ros2_ws/README.txt && \
-    echo "   ros2 launch linorobot2_gazebo gazebo.launch.py robot_base:=4wd" >> /ros2_ws/README.txt && \
+    echo "   ros2 launch linorobot2_gazebo gazebo.launch.py robot_base:=4wd use_sim_time:=true" >> /ros2_ws/README.txt && \
     echo "" >> /ros2_ws/README.txt && \
     echo "2. Start RViz with robot description and TF:" >> /ros2_ws/README.txt && \
-    echo "   ros2 launch linorobot2_description description.launch.py rviz:=true" >> /ros2_ws/README.txt && \
+    echo "   ros2 launch linorobot2_description description.launch.py rviz:=true use_sim_time:=true" >> /ros2_ws/README.txt && \
     echo "" >> /ros2_ws/README.txt && \
     echo "3. Start SLAM Toolbox to build a map:" >> /ros2_ws/README.txt && \
     echo "   ros2 launch slam_toolbox online_async_launch.py" >> /ros2_ws/README.txt && \
