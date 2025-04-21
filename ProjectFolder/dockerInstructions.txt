@@ -1,0 +1,17 @@
+#Build the docker image
+1) docker build -f <DockerfileName> -t <YourDockerImage:Tag> .
+  
+#Create & run docker container from image
+2) xhost +local:root
+   docker run -it --rm \
+	   -e DISPLAY=$DISPLAY \
+	   -e QT_X11_NO_MITSHM=1 \
+	   -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+	   --device=/dev/dri \
+	   --privileged \
+	   <YourDockerImage:Tag>
+
+#open container in different window
+3) docker exec -it <ContainerID> bash
+
+#Notes: Find the ID or name using: docker ps
