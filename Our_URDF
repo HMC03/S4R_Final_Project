@@ -1,14 +1,10 @@
-  GNU nano 6.2                                                                                                                                                                                                                                                                                          4wd_properties.urdf.xacro                                                                                                                                                                                                                                                                                                   
-<?xml version="1.0"?>
+ <?xml version="1.0"?>
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
-
-  <!-- Base Properties -->
   <xacro:property name="base_length" value="0.445" />
   <xacro:property name="base_width" value="0.200" />
   <xacro:property name="base_height" value="0.129" />
   <xacro:property name="base_mass" value="10" />
 
-  <!-- Wheel Properties -->
   <xacro:property name="wheel_radius" value="0.07162" />
   <xacro:property name="wheel_width" value="0.05" />
   <xacro:property name="wheel_pos_x" value="0.120" />
@@ -17,7 +13,6 @@
   <xacro:property name="wheel_mass" value=".6" />
   <xacro:property name="wheel_torque" value="20" />
 
-  <!-- Sensor Poses -->
   <xacro:property name="laser_pose">
     <origin xyz="-0.0475 0 0.125" rpy="0 0 0"/>
   </xacro:property>
@@ -30,104 +25,83 @@
     <origin xyz="-0.2375 0.0 0.255" rpy="0 0 3.14159"/>
   </xacro:property>
 
-  <!-- Claw Base -->
-  <link name="claw_base">
+  <!-- === Arm Base Link (Mounted lower on the front) === -->
+  <link name="arm_base_link">
+    <inertial>
+      <mass value="0.05"/>
+      <origin xyz="0 0 0"/>
+      <inertia ixx="0.0001" iyy="0.0001" izz="0.0001" ixy="0.0" ixz="0.0" iyz="0.0"/>
+    </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
         <box size="0.05 0.05 0.05"/>
       </geometry>
       <material name="gray">
-        <color rgba="0.6 0.6 0.6 1"/>
+        <color rgba="0.5 0.5 0.5 1"/>
       </material>
     </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.05"/>
+      </geometry>
+    </collision>
   </link>
 
-  <!-- Joint from base_link to claw_base -->
-  <joint name="claw_mount" type="fixed">
+  <joint name="arm_mount_joint" type="fixed">
     <parent link="base_link"/>
-    <child link="claw_base"/>
-    <origin xyz="0.25 0 0.1" rpy="0 0 0"/>
+    <child link="arm_base_link"/>
+    <!-- Lowered Z value to avoid lidar -->
+    <origin xyz="0.3 0 0.02" rpy="0 0 0"/>
   </joint>
 
-  <!-- LEFT CLAW - Finger 1 -->
-  <link name="left_finger_1">
+  <!-- === Rotating Arm Link === -->
+  <link name="arm_link">
+    <inertial>
+      <mass value="0.3"/>
+      <origin xyz="0.1 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0.0" ixz="0.0" iyz="0.0"/>
+    </inertial>
     <visual>
-      <origin xyz="0.05 0.03 0" rpy="0 0 0.3"/>
+      <origin xyz="0.1 0 0" rpy="0 0 0"/>
       <geometry>
-        <cylinder length="0.1" radius="0.005"/>
+        <cylinder length="0.05" radius="0.02"/>
       </geometry>
       <material name="blue">
         <color rgba="0.2 0.2 1 1"/>
       </material>
     </visual>
+    <collision>
+      <origin xyz="0.1 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder length="0.2" radius="0.02"/>
+      </geometry>
+    </collision>
   </link>
 
-  <joint name="left_finger_1_joint" type="revolute">
-    <parent link="claw_base"/>
-    <child link="left_finger_1"/>
-    <origin xyz="0 0.03 0" rpy="0 0 0"/>
+  <joint name="arm_joint" type="revolute">
+    <parent link="arm_base_link"/>
+    <child link="arm_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
-    <limit effort="1.0" velocity="1.0" lower="0" upper="1.0"/>
+    <limit effort="5.0" velocity="1.0" lower="-1.57" upper="1.57"/>
+    <dynamics damping="0.1" friction="0.2"/>
   </joint>
 
-  <!-- LEFT CLAW - Finger 2 (Curved extension) -->
-  <link name="left_finger_2">
-    <visual>
-      <origin xyz="0.05 0 0" rpy="0 0 0.5"/>
-      <geometry>
-        <cylinder length="0.1" radius="0.005"/>
-      </geometry>
-      <material name="blue">
-        <color rgba="0.2 0.2 1 1"/>
-      </material>
-    </visual>
-  </link>
+  <!-- === Gazebo ros2_control Plugin (Only add once in robot) === -->
+  <gazebo>
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros2_control.so"/>
+  </gazebo>
 
-  <joint name="left_finger_2_joint" type="fixed">
-    <parent link="left_finger_1"/>
-    <child link="left_finger_2"/>
-    <origin xyz="0.1 0 0" rpy="0 0 0"/>
-  </joint>
-
-  <!-- RIGHT CLAW - Finger 1 -->
-  <link name="right_finger_1">
-    <visual>
-      <origin xyz="0.05 -0.03 0" rpy="0 0 -0.3"/>
-      <geometry>
-        <cylinder length="0.1" radius="0.005"/>
-      </geometry>
-      <material name="red">
-        <color rgba="1 0.2 0.2 1"/>
-      </material>
-    </visual>
-  </link>
-
-  <joint name="right_finger_1_joint" type="revolute">
-    <parent link="claw_base"/>
-    <child link="right_finger_1"/>
-    <origin xyz="0 -0.03 0" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit effort="1.0" velocity="1.0" lower="-1.0" upper="0"/>
-  </joint>
-
-  <!-- RIGHT CLAW - Finger 2 (Curved extension) -->
-  <link name="right_finger_2">
-    <visual>
-      <origin xyz="0.05 0 0" rpy="0 0 -0.5"/>
-      <geometry>
-        <cylinder length="0.1" radius="0.005"/>
-      </geometry>
-      <material name="red">
-        <color rgba="1 0.2 0.2 1"/>
-      </material>
-    </visual>
-  </link>
-
-  <joint name="right_finger_2_joint" type="fixed">
-    <parent link="right_finger_1"/>
-    <child link="right_finger_2"/>
-    <origin xyz="0.1 0 0" rpy="0 0 0"/>
-  </joint>
-
+  <!-- === Transmission for Arm Joint === -->
+  <transmission name="arm_joint_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="arm_joint">
+      <hardwareInterface>PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="arm_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
 </robot>
