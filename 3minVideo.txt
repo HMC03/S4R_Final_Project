@@ -1,0 +1,47 @@
+====================
+Final Video Rubric
+===================
+Introduction motivates the problem and identifies contributions	2pts
+- The target of the project was to get a robot to map an environment, be able to identify a target object,
+  and using a claw to grab object and return it to home
+
+- Contributions: Hayden
+	- Dockerfile refinement
+	- map creation
+	- .world file created
+	- navigation working
+
+- Contributions: Alex
+	- Gazebo simulation running
+	- .world Rough draft
+	- simplified URDF
+	- basic script to navigate to a input point
+	
+	
+Presentation is <= 3 minute time limit	2pts	
+ - :)
+
+Lesson's learned and documentation of the journey	3pts	
+
+- How to make a docker file with dependencies
+- Connect Gazebo to robot
+- How to manually create and save a map
+- How to use navigation and the link between map -> odom -> base_link that makes it possible
+- How to create a basic world (difference between model(sdf) and .world)
+- Complexitites of URDF
+
+
+Polish, Spelling, Grammar	1pt	
+Conclusion summarizes work	2pts
+
+
+Progression
+-Created a basic docker file with linorobot, ros2, gazebo, and rviz  inside
+-Simulate a linorobot inside of gazebo and vizual it in Rviz
+-Get mapping working
+-streamline the process by 
+	-including a lot of the missing files constantly reinstalled into the dockerfile
+	-Add detailed instructions in a readmefile inside the dockerfile for further ease of repetition
+-Figure out how do save a map and export outside of a docker container
+-Make 
+

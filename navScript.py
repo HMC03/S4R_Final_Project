@@ -1,4 +1,4 @@
-  GNU nano 6.2                                                                                                                                                                                                 nav_and_arm.py                                                                                                                                                                                                           
+GNU nano 6.2                                                                                                                                                                                                 nav_and_arm.py                                                                                                                                                                                                           
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float64
