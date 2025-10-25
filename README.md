@@ -1,8 +1,8 @@
 # Linorobot2 Autonomous Navigation
 This project leverages the Linorobot2 platform and the Nav2 framework to implement autonomous navigation and affective mapping in dynamic, unstructured environments. Our goal is to enable a simple four-wheeled robot to intelligently explore hazardous areas, build a map using SLAM, and navigate safely without human intervention. By integrating perception, planning, and control within a Dockerized ROS2 environment, this project demonstrates practical applications of robotics software and highlights the potential of autonomous systems in real-world, high-risk scenarios.
 
-## Demo Video
-[![Project Demo](media/S4R_Video_Thumbnail.jpg)](https://youtu.be/jyezDuiszQU)
+## Project Video
+   <a href="https://youtu.be/SQm9ObRqz_s"><img src="media/S4R_Video_Thumbnail.jpg" width=80% height="auto"></a>
 
 ## Docker Instructions 
 
